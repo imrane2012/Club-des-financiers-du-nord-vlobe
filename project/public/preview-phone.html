@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Preview mobile — Club des Financiers du Nord</title>
+  <meta name="description" content="Club des Financiers du Nord — événements, documentation et membres du bureau." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body class="phone-preview">
+  <header class="navbar">
+    <a href="#home" class="logo-area" data-section="home" aria-label="Accueil">
+      <img src="/logo.jpg" alt="Logo Club des Financiers du Nord" class="logo-img">
+      <span class="logo-text">Club des Financiers du Nord</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Navigation principale">
+      <button class="nav-link active" data-section="home">Accueil</button>
+      <button class="nav-link" data-section="events">Événements</button>
+      <button class="nav-link" data-section="partners">Partenaires</button>
+      <button class="nav-link" data-section="docs">Documentation du club</button>
+      <button class="nav-link" data-section="members">Membres du bureau</button>
+      <button class="nav-link" data-section="join">Nous rejoindre</button>
+    </nav>
+  </header>
+
+  <main class="app-shell">
+    <section class="panel active" id="home">
+  <div class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-kicker">Communauté professionnelle · Finance · Tanger</p>
+      <h1>Club des Financiers du Nord</h1>
+      <p class="hero-copy">
+        Une communauté de professionnels de la finance, organisée autour du partage d’expérience,
+        des rencontres de haut niveau et d’une documentation officielle accessible en un clic.
+      </p>
+
+      <div class="hero-actions">
+        <button class="btn-main" data-section="events">Découvrir les événements</button>
+        <button class="btn-ghost" data-section="docs">Voir la documentation</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+    <section class="panel" id="events">
+  <div class="section-head">
+    <span class="eyebrow">Événements</span>
+    <h2>Les derniers événements</h2>
+  </div>
+  <div class="cards-grid" id="eventsGrid"></div>
+</section>
+
+    <section class="panel" id="docs">
+  <div class="section-head">
+    <span class="eyebrow">Documentation du club</span>
+    <h2>Documents officiels</h2>
+    <p>Statuts, charte, formulaires d’adhésion, procès-verbal et RIB du club.</p>
+  </div>
+  <div class="cards-grid docs-grid">
+<a class="info-card doc-card" href="/documents/statuts-cfn.pdf" rel="noopener" target="_blank">
+  <span class="badge badge-red">PDF</span>
+  <h3>Statuts du CFN</h3>
+  <p>Version actualisée des statuts de l’association.</p>
+  <span class="doc-cta">Voir le document</span>
+</a>
+<a class="info-card doc-card" href="/documents/charte-cfn.pdf" rel="noopener" target="_blank">
+  <span class="badge badge-red">PDF</span>
+  <h3>Charte du CFN</h3>
+  <p>Principes de fonctionnement et bonne gouvernance.</p>
+  <span class="doc-cta">Voir le document</span>
+</a>
+<a class="info-card doc-card" href="/documents/invitation-reunion-bureau.doc" rel="noopener" target="_blank">
+  <span class="badge badge-red">DOC</span>
+  <h3>Invitation réunion bureau</h3>
+  <p>Modèle d’invitation à une réunion du bureau.</p>
+  <span class="doc-cta">Voir le document</span>
+</a>
+<a class="info-card doc-card" href="/documents/pv-reunion-bureau.doc" rel="noopener" target="_blank">
+  <span class="badge badge-red">DOC</span>
+  <h3>Procès-verbal</h3>
+  <p>Procès-verbal de réunion du bureau.</p>
+  <span class="doc-cta">Voir le document</span>
+</a>
+<a class="info-card doc-card" href="/documents/demande-adhesion-cfn.doc" rel="noopener" target="_blank">
+  <span class="badge badge-red">DOC</span>
+  <h3>Demande d’adhésion</h3>
+  <p>Formulaire d’adhésion au club.</p>
+  <span class="doc-cta">Voir le document</span>
+</a>
+<a class="info-card doc-card" href="/documents/renouvellement-adhesion-cfn.doc" rel="noopener" target="_blank">
+  <span class="badge badge-red">DOC</span>
+  <h3>Renouvellement d’adhésion</h3>
+  <p>Formulaire de renouvellement d’adhésion.</p>
+  <span class="doc-cta">Voir le document</span>
+</a>
+<a class="info-card doc-card" href="/documents/rib-cfn.pdf" rel="noopener" target="_blank">
+  <span class="badge badge-red">PDF</span>
+  <h3>RIB du club</h3>
+  <p>Coordonnées bancaires du CFN.</p>
+  <span class="doc-cta">Voir le document</span>
+</a>
+  </div>
+</section>
+
+    <section class="panel" id="members">
+  <div class="section-head">
+    <span class="eyebrow">Bureau exécutif</span>
+    <h2>Membres du bureau</h2>
+    <p>Les membres du bureau sont présentés dans des profils homogènes, inspirés de l’annuaire officiel.</p>
+  </div>
+  <div class="members-grid" id="membersGrid"></div>
+</section>
+
+    <section class="panel" id="partners">
+      <div class="section-head">
+        <span class="eyebrow">Partenaires</span>
+        <h2>Partenaires du club</h2>
+        <p>Une sélection des partenaires et réseaux institutionnels cités publiquement dans les événements du club.</p>
+      </div>
+      <div class="cards-grid partners-grid">
+        <article class="info-card partner-card">
+          <span class="badge badge-red">Maroc</span>
+          <h3>Institutions marocaines</h3>
+          <p>Conseil de la Région Tanger-Tétouan-Al Hoceïma, Université Abdelmalek Essaâdi, Chambre de Commerce d’Industrie et de Services, CRI et CGEM TTA.</p>
+        </article>
+        <article class="info-card partner-card">
+          <span class="badge badge-red">Afrique</span>
+          <h3>Partenaires africains</h3>
+          <p>Association Professionnelle des Financiers et Contrôleurs de Gestion des États de l’UEMOA, mise en avant dans le cadre du MAPF23.</p>
+        </article>
+        <article class="info-card partner-card">
+          <span class="badge badge-red">International</span>
+          <h3>Réseaux internationaux</h3>
+          <p>AMCF, COGEREF Tunisie, DFCG France et International CFO Alliance, repris des collaborations publiques du club.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel" id="join">
+      <div class="join-wrap">
+        <div class="join-card">
+          <span class="eyebrow">Nous rejoindre</span>
+          <h2>Rejoindre le Club des Financiers du Nord</h2>
+          <p>
+            Clique sur le bouton ci-dessous pour ouvrir la page LinkedIn officielle du club.
+          </p>
+          <a class="btn-main btn-full" href="https://www.linkedin.com/company/club-des-financiers-du-nord/?fbclid=PAT01DUATDGJRleHRuA2FlbQIxMABzcnRjBmFwcF9pZA81NjcwNjczNDMzNTI0MjcAAacIBU5fa7sb9PNmEZy7SnSqJekSygrWPdZMbk8kovWJCOJE4JSoJqD3U6lMpg_aem_FFeb60f4M5kuLTG7HB0Y_w" target="_blank" rel="noopener noreferrer">Ouvrir LinkedIn</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="lightbox hidden" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Fermer">×</button>
+    <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Photo précédente">‹</button>
+    <img id="lightboxImg" alt="Photo d'événement">
+    <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Photo suivante">›</button>
+  </div>
+  <script src="/app.js" defer></script>
+</body>
+</html>

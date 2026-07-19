@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>Admin — Club des Financiers du Nord</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f7f8fa;
+      --surface:#fff;
+      --text:#222;
+      --muted:#666;
+      --accent:#b30000;
+      --line:rgba(17,17,17,.08);
+      --shadow:0 12px 36px rgba(0,0,0,.10);
+      --radius:22px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:'Poppins',system-ui,sans-serif}
+    body{min-height:100vh}
+    h1,h2,h3,.logo-text{font-family:'Playfair Display',serif}
+    a{text-decoration:none;color:inherit}
+    .topbar{
+      position:sticky;top:0;z-index:30;
+      display:flex;justify-content:space-between;align-items:center;gap:12px;
+      padding:14px clamp(14px,4vw,8%);
+      background:rgba(255,255,255,.92);
+      backdrop-filter:blur(18px);
+      border-bottom:1px solid rgba(0,0,0,.05);
+      box-shadow:0 2px 10px rgba(0,0,0,.06);
+    }
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand img{width:40px;height:40px;object-fit:contain}
+    .brand h1{margin:0;font-size:18px;color:var(--accent)}
+    .badge-admin{
+      background:rgba(179,0,0,.10);color:var(--accent);
+      padding:6px 10px;border-radius:999px;font-size:12px;font-weight:800;
+      white-space:nowrap;
+    }
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:8px;
+      border:0;border-radius:999px;padding:11px 16px;
+      background:var(--accent);color:#fff;font-weight:700;cursor:pointer;
+      transition:.2s ease;
+    }
+    .btn:hover{transform:translateY(-1px)}
+    .btn.secondary{background:#555}
+    .btn.dark{background:#222}
+    .btn.ghost{background:transparent;color:var(--accent);border:1px solid rgba(179,0,0,.18)}
+    .hidden{display:none !important}
+    .shell{max-width:1240px;margin:0 auto;padding:18px 14px 42px}
+    .panel{
+      background:var(--surface);
+      border:1px solid var(--line);
+      border-top:4px solid var(--accent);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:20px;
+      margin-bottom:18px;
+    }
+    .panel h2{margin:0 0 10px;font-size:24px}
+    .sub{color:var(--muted);margin:0 0 18px;line-height:1.7;font-size:14px}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+    label{font-size:12px;font-weight:700;color:#555;letter-spacing:.02em}
+    input,textarea{
+      width:100%;padding:12px 14px;border-radius:14px;border:1px solid rgba(0,0,0,.12);
+      background:#fff;font:inherit;outline:none;
+    }
+    input:focus,textarea:focus{border-color:rgba(179,0,0,.32);box-shadow:0 0 0 3px rgba(179,0,0,.08)}
+    textarea{min-height:120px;resize:vertical}
+    .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+    .tabs{display:flex;gap:10px;flex-wrap:wrap}
+    .tab{
+      border:1px solid rgba(0,0,0,.08);
+      background:#fff;
+      color:#444;
+      border-radius:999px;
+      padding:10px 16px;
+      font-weight:700;
+      cursor:pointer;
+    }
+    .tab.active{background:rgba(179,0,0,.08);color:var(--accent);border-color:rgba(179,0,0,.16)}
+    .admin-row{
+      border:1px solid var(--line);
+      background:linear-gradient(180deg,#fff,#fbfbfc);
+      border-radius:22px;
+      padding:16px;
+      box-shadow:var(--shadow);
+      margin-top:14px;
+    }
+    .admin-row h3{margin:0 0 6px;font-size:20px}
+    .meta{font-size:12px;color:var(--muted);margin-bottom:10px}
+    .thumbs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+    .thumbs img,.member-mini img,.thumb-wrap img{
+      width:68px;height:68px;object-fit:cover;border-radius:14px;background:#eee;
+    }
+    .thumbs.empty{color:var(--muted);font-size:13px}
+    .row-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+    .auth-card{
+      max-width:460px;
+      margin:40px auto 0;
+      text-align:left;
+    }
+    .auth-card .brand{justify-content:flex-start;margin-bottom:16px}
+    .msg{font-size:13px;min-height:18px;margin-top:10px}
+    .msg.ok{color:#1f7a1f}
+    .msg.err{color:var(--accent)}
+    .empty-state{color:var(--muted);padding:10px 0}
+    .thumb-grid{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+    .thumb-wrap{
+      position:relative;
+      display:inline-flex;
+      border-radius:16px;
+      overflow:hidden;
+      border:1px solid rgba(0,0,0,.08);
+    }
+    .thumb-wrap img{width:74px;height:74px;border-radius:0}
+    .thumb-wrap--member img{width:92px;height:92px}
+    .thumb-remove{
+      position:absolute;top:4px;right:4px;
+      width:24px;height:24px;border:0;border-radius:999px;
+      background:rgba(179,0,0,.92);color:#fff;font-weight:900;cursor:pointer;
+      line-height:1;
+    }
+    .two-col{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
+    .previewbox{background:#fff;border:1px dashed rgba(0,0,0,.12);border-radius:18px;padding:14px;min-height:126px}
+    .previewbox .hint{color:var(--muted);font-size:13px}
+    .admin-row.member-row{display:grid;grid-template-columns:100px 1fr auto;gap:16px;align-items:center}
+    .member-mini{
+      width:100px;height:100px;border-radius:999px;overflow:hidden;display:grid;place-items:center;
+      border:1px solid rgba(0,0,0,.08);
+    }
+    .member-mini img{width:100%;height:100%;border-radius:0;border:0}
+    @media (max-width: 940px){
+      .grid,.two-col,.admin-row.member-row{grid-template-columns:1fr}
+    }
+    @media (max-width: 720px){
+      .shell{padding:12px}
+      .topbar{padding:12px 12px;flex-direction:column;align-items:flex-start}
+      .brand h1{font-size:16px}
+      .admin-row.member-row{grid-template-columns:88px 1fr}
+      .admin-row.member-row .row-actions{grid-column:1 / -1}
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">
+      <img src="/logo.jpg" alt="Logo CFN">
+      <div>
+        <h1>Club des Financiers du Nord</h1>
+        <div class="badge-admin">Admin sécurisée · /cfn2008</div>
+      </div>
+    </a>
+    <button class="btn dark hidden" id="logoutBtn">Déconnexion</button>
+  </header>
+
+  <main class="shell">
+    <section class="panel auth-card" id="loginPanel">
+      <div class="brand">
+        <img src="/logo.jpg" alt="Logo CFN">
+        <div>
+          <h1>Accès admin</h1>
+          <div class="badge-admin">Utilisateur : admin · Mot de passe : cfn2008</div>
+        </div>
+      </div>
+      <p class="sub">Connexion sécurisée pour gérer les événements et les membres du bureau, tout en gardant le même style du site public.</p>
+      <div class="field">
+        <label for="username">Nom d’utilisateur</label>
+        <input id="username" autocomplete="username" placeholder="admin" />
+      </div>
+      <div class="field">
+        <label for="password">Mot de passe</label>
+        <input id="password" type="password" autocomplete="current-password" placeholder="cfn2008" />
+      </div>
+      <button class="btn" id="loginBtn">Se connecter</button>
+      <div class="msg" id="authMsg"></div>
+    </section>
+
+    <section id="dashboard" class="hidden">
+      <section class="panel">
+        <div class="toolbar">
+          <div>
+            <h2>Panneau d’administration</h2>
+            <p class="sub">Ajoute, modifie ou supprime les événements, gère les photos, puis ajoute les membres avec la même structure élégante que le site.</p>
+          </div>
+          <div class="tabs">
+            <button class="tab active" data-tab="events">Événements</button>
+            <button class="tab" data-tab="members">Membres</button>
+            <button class="tab" data-tab="documents">Documents</button>
+            <button class="tab" data-tab="users">Utilisateurs</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="eventsTab">
+        <h2 id="eventFormTitle">Ajouter un événement</h2>
+        <p class="sub">La première photo devient la couverture. Les autres s’ouvrent dans la galerie.</p>
+        <div class="two-col">
+          <div>
+            <div class="field">
+              <label for="eventTitle">Titre</label>
+              <input id="eventTitle" placeholder="Ex. Innovation et conformité — facture électronique" />
+            </div>
+            <div class="grid">
+              <div class="field">
+                <label for="eventDate">Date</label>
+                <input id="eventDate" type="date" />
+              </div>
+              <div class="field">
+                <label for="eventBadge">Badge</label>
+                <input id="eventBadge" placeholder="Ex. Juin 2026" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="eventDescription">Description</label>
+              <textarea id="eventDescription" placeholder="Décrire l’événement..."></textarea>
+            </div>
+            <div class="field">
+              <label for="eventFiles">Ajouter des photos</label>
+              <input id="eventFiles" type="file" accept="image/*" multiple />
+            </div>
+            <div class="thumb-grid" id="eventImagesPreview"></div>
+            <div class="row-actions" style="margin-top:14px">
+              <button class="btn" id="eventSaveBtn">Ajouter l’événement</button>
+              <button class="btn ghost hidden" id="eventCancelBtn">Annuler</button>
+            </div>
+            <div class="msg" id="eventMsg"></div>
+          </div>
+          <div class="previewbox">
+            <h3 style="margin:0 0 8px">Aperçu</h3>
+            <p class="hint">Tu peux ajouter plusieurs photos, puis en supprimer une à une avant l’enregistrement.</p>
+            <p class="hint">Pour un événement sans photos, la carte côté public reste propre, sans bloc vide.</p>
+          </div>
+        </div>
+
+        <div id="eventsList"></div>
+      </section>
+
+      <section class="panel hidden" id="membersTab">
+        <h2 id="memberFormTitle">Ajouter un membre</h2>
+        <p class="sub">Ajoute un membre avec photo, poste et description. La photo sera affichée en petit cercle dans la grille publique.</p>
+        <div class="two-col">
+          <div>
+            <div class="grid">
+              <div class="field">
+                <label for="memberFirstName">Prénom</label>
+                <input id="memberFirstName" placeholder="Ex. Karima" />
+              </div>
+              <div class="field">
+                <label for="memberLastName">Nom</label>
+                <input id="memberLastName" placeholder="Ex. Fkihi" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="memberName">Nom complet affiché <span style="color:#999;font-weight:400">(optionnel — sinon calculé à partir du prénom/nom)</span></label>
+              <input id="memberName" placeholder="Ex. MME. KARIMA FKIHI" />
+            </div>
+            <div class="field">
+              <label for="memberRole">Poste</label>
+              <input id="memberRole" placeholder="Ex. Présidente" />
+            </div>
+            <div class="field">
+              <label for="memberDescription">Description du poste</label>
+              <textarea id="memberDescription" placeholder="Décrire la mission du poste..."></textarea>
+            </div>
+            <div class="field">
+              <label for="memberPhoto">Photo</label>
+              <input id="memberPhoto" type="file" accept="image/*" />
+            </div>
+            <div class="previewbox" id="memberPhotoPreview"></div>
+            <div class="row-actions" style="margin-top:14px">
+              <button class="btn" id="memberSaveBtn">Ajouter le membre</button>
+              <button class="btn ghost hidden" id="memberCancelBtn">Annuler</button>
+            </div>
+            <div class="msg" id="memberMsg"></div>
+          </div>
+          <div class="previewbox">
+            <h3 style="margin:0 0 8px">Conseil d’affichage</h3>
+            <p class="hint">Garde des photos nettes, le visage centré, pour un rendu plus élégant et sans étirement.</p>
+            <p class="hint">La liste publique reprend automatiquement le même style que les autres cartes.</p>
+          </div>
+        </div>
+
+        <div id="membersList"></div>
+      </section>
+
+      <section class="panel hidden" id="documentsTab">
+        <h2>Ajouter un document</h2>
+        <p class="sub">PDF, Word, Excel, images... Les documents apparaîtront dans la section publique "Documents" avec le même style que les fichiers existants.</p>
+        <div class="two-col">
+          <div>
+            <div class="field">
+              <label for="docTitle">Titre du document</label>
+              <input id="docTitle" placeholder="Ex. Procès-verbal de réunion" />
+            </div>
+            <div class="field">
+              <label for="docFile">Fichier</label>
+              <input id="docFile" type="file" />
+            </div>
+            <div class="row-actions" style="margin-top:14px">
+              <button class="btn" id="docSaveBtn">Ajouter le document</button>
+            </div>
+            <div class="msg" id="docMsg"></div>
+          </div>
+          <div class="previewbox">
+            <h3 style="margin:0 0 8px">Astuce</h3>
+            <p class="hint">Chaque document apparaît sur le site public avec le même style de carte que les documents précédents (icône, titre, bouton de téléchargement).</p>
+          </div>
+        </div>
+
+        <div id="documentsList"></div>
+      </section>
+
+      <section class="panel hidden" id="usersTab">
+        <h2 id="userFormTitle">Ajouter un utilisateur admin</h2>
+        <p class="sub">Chaque utilisateur peut se connecter à l’espace admin. Les mots de passe sont stockés hashés (scrypt).</p>
+        <div class="two-col">
+          <div>
+            <div class="field">
+              <label for="userUsername">Nom d’utilisateur</label>
+              <input id="userUsername" autocomplete="off" placeholder="Ex. president" />
+            </div>
+            <div class="field">
+              <label for="userPassword">Mot de passe <span style="color:#999;font-weight:400" id="userPasswordHint">(4 caractères min.)</span></label>
+              <input id="userPassword" type="password" autocomplete="new-password" placeholder="••••••" />
+            </div>
+            <div class="row-actions" style="margin-top:14px">
+              <button class="btn" id="userSaveBtn">Ajouter l’utilisateur</button>
+              <button class="btn ghost hidden" id="userCancelBtn">Annuler</button>
+            </div>
+            <div class="msg" id="userMsg"></div>
+          </div>
+          <div class="previewbox">
+            <h3 style="margin:0 0 8px">Sécurité</h3>
+            <p class="hint">Le compte initial <strong>admin / cfn2008</strong> est créé automatiquement au premier lancement — pense à le supprimer ou à changer son mot de passe une fois un autre admin ajouté.</p>
+            <p class="hint">Impossible de supprimer le dernier administrateur restant.</p>
+          </div>
+        </div>
+
+        <div id="usersList"></div>
+      </section>
+    </section>
+  </main>
+
+  <script src="/admin.js" defer></script>
+</body>
+</html>
